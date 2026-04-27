@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:4592/ -->
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Ivan Plokhotniuk">
+
+<title>Projekt 2: Analiza danych o laureatach Nagrody Nobla</title>
+<style class="anchorjs"></style><style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/clipboard.min.js.Без названия"></script>
+<script src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/quarto.js.Без названия" type="module"></script>
+<script src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/tabsets.js.Без названия" type="module"></script>
+<script src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/popper.min.js.Без названия"></script>
+<script src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/tippy.umd.min.js.Без названия"></script>
+<script src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/anchor.min.js.Без названия"></script>
+<link href="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/tippy.css" rel="stylesheet">
+<link href="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/bootstrap.min.js.Без названия"></script>
+<link href="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/bootstrap-icons.css" rel="stylesheet">
+<link href="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/bootstrap-bb462d781dde1847d9e3ccf7736099dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+<style>.ansi-display{font-family:monospace;white-space:pre-wrap;--ansiBlack: #000000;--ansiRed: #cd3131;--ansiGreen: #00BC00;--ansiYellow: #949800;--ansiBlue: #0451a5;--ansiMagenta: #bc05bc;--ansiCyan: #0598bc;--ansiWhite: #555555;--ansiBrightBlack: #666666;--ansiBrightRed: #cd3131;--ansiBrightGreen: #14CE14;--ansiBrightYellow: #b5ba00;--ansiBrightBlue: #0451a5;--ansiBrightMagenta: #bc05bc;--ansiBrightCyan: #0598bc;--ansiBrightWhite: #a5a5a5}.dark-mode .ansi-display{--ansiBlack: #000000;--ansiRed: #cd3131;--ansiGreen: #0DBC79;--ansiYellow: #e5e510;--ansiBlue: #2472c8;--ansiMagenta: #bc3fbc;--ansiCyan: #11a8cd;--ansiWhite: #e5e5e5;--ansiBrightBlack: #666666;--ansiBrightRed: #f14c4c;--ansiBrightGreen: #23d18b;--ansiBrightYellow: #f5f543;--ansiBrightBlue: #3b8eea;--ansiBrightMagenta: #d670d6;--ansiBrightCyan: #29b8db;--ansiBrightWhite: #e5e5e5}@keyframes ansi-displaly-run-blink{50%{opacity:0}}.fui-FluentProvider h2{border-bottom:none;padding-bottom:0}</style><style data-make-styles-bucket="d" data-priority="0"></style><style id="fui-FluentProviderr0"></style></head>
+
+<body class="quarto-light" data-tabster="{&quot;root&quot;:{}}" data-fui-focus-visible="">
+
+<i tabindex="0" role="none" data-tabster-dummy="" aria-hidden="true" style="position: fixed; height: 1px; width: 1px; opacity: 0.001; z-index: -1; content-visibility: hidden; top: 0px; left: 0px;"></i><div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="http://localhost:4592/#wczytanie-i-wst%C4%99pna-eksploracja-danych" id="toc-wczytanie-i-wstępna-eksploracja-danych" class="nav-link active" data-scroll-target="#wczytanie-i-wstępna-eksploracja-danych"><span class="header-section-number">1</span> 1. Wczytanie i wstępna eksploracja danych</a>
+  <ul class="">
+  <li><a href="http://localhost:4592/#wczytanie-danych-bezpo%C5%9Brednio-z-url" id="toc-wczytanie-danych-bezpośrednio-z-url" class="nav-link" data-scroll-target="#wczytanie-danych-bezpośrednio-z-url"><span class="header-section-number">1.1</span> Wczytanie danych bezpośrednio z URL</a></li>
+  <li><a href="http://localhost:4592/#wy%C5%9Bwietlenie-podstawowych-statystyk-opisowych" id="toc-wyświetlenie-podstawowych-statystyk-opisowych" class="nav-link" data-scroll-target="#wyświetlenie-podstawowych-statystyk-opisowych"><span class="header-section-number">1.2</span> Wyświetlenie podstawowych statystyk opisowych</a></li>
+  <li><a href="http://localhost:4592/#sprawdzenie-struktury-danych-glimpse-str" id="toc-sprawdzenie-struktury-danych-glimpse-str" class="nav-link" data-scroll-target="#sprawdzenie-struktury-danych-glimpse-str"><span class="header-section-number">1.3</span> Sprawdzenie struktury danych (glimpse(), str())</a></li>
+  <li><a href="http://localhost:4592/#identyfikacja-brakuj%C4%85cych-warto%C5%9Bci" id="toc-identyfikacja-brakujących-wartości" class="nav-link" data-scroll-target="#identyfikacja-brakujących-wartości"><span class="header-section-number">1.4</span> Identyfikacja brakujących wartości</a></li>
+  <li><a href="http://localhost:4592/#pierwsze-i-ostatnie-rekordy" id="toc-pierwsze-i-ostatnie-rekordy" class="nav-link" data-scroll-target="#pierwsze-i-ostatnie-rekordy"><span class="header-section-number">1.5</span> Pierwsze i ostatnie rekordy</a></li>
+  </ul></li>
+  <li><a href="http://localhost:4592/#przygotowanie-danych" id="toc-przygotowanie-danych" class="nav-link" data-scroll-target="#przygotowanie-danych"><span class="header-section-number">2</span> 2. Przygotowanie danych</a>
+  <ul class="collapse">
+  <li><a href="http://localhost:4592/#deduplikacja" id="toc-deduplikacja" class="nav-link" data-scroll-target="#deduplikacja"><span class="header-section-number">2.1</span> Deduplikacja</a></li>
+  <li><a href="http://localhost:4592/#konwersje-typ%C3%B3w" id="toc-konwersje-typów" class="nav-link" data-scroll-target="#konwersje-typów"><span class="header-section-number">2.2</span> Konwersje typów</a></li>
+  <li><a href="http://localhost:4592/#obliczenie-wieku-laureata-w-momencie-otrzymania-nagrody" id="toc-obliczenie-wieku-laureata-w-momencie-otrzymania-nagrody" class="nav-link" data-scroll-target="#obliczenie-wieku-laureata-w-momencie-otrzymania-nagrody"><span class="header-section-number">2.3</span> Obliczenie wieku laureata w momencie otrzymania nagrody</a></li>
+  <li><a href="http://localhost:4592/#utworzenie-zmiennej-czy-laureat-%C5%BCyje" id="toc-utworzenie-zmiennej-czy-laureat-żyje" class="nav-link" data-scroll-target="#utworzenie-zmiennej-czy-laureat-żyje"><span class="header-section-number">2.4</span> Utworzenie zmiennej czy laureat żyje</a></li>
+  <li><a href="http://localhost:4592/#d%C5%82ugo%C5%9B%C4%87-%C5%BCycia-je%C5%BCeli-laureat-zmar%C5%82" id="toc-długość-życia-jeżeli-laureat-zmarł" class="nav-link" data-scroll-target="#długość-życia-jeżeli-laureat-zmarł"><span class="header-section-number">2.5</span> Długość życia (jeżeli laureat zmarł)</a></li>
+  <li><a href="http://localhost:4592/#parsowanie-zmiennej-prize_share-na-warto%C5%9B%C4%87-numeryczn%C4%85" id="toc-parsowanie-zmiennej-prize_share-na-wartość-numeryczną" class="nav-link" data-scroll-target="#parsowanie-zmiennej-prize_share-na-wartość-numeryczną"><span class="header-section-number">2.6</span> Parsowanie zmiennej prize_share na wartość numeryczną</a></li>
+  <li><a href="http://localhost:4592/#wyodr%C4%99bnienie-wsp%C3%B3%C5%82czesnych-nazw-kraj%C3%B3w-z-nawias%C3%B3w" id="toc-wyodrębnienie-współczesnych-nazw-krajów-z-nawiasów" class="nav-link" data-scroll-target="#wyodrębnienie-współczesnych-nazw-krajów-z-nawiasów"><span class="header-section-number">2.7</span> Wyodrębnienie współczesnych nazw krajów (z nawiasów)</a></li>
+  <li><a href="http://localhost:4592/#obs%C5%82uga-brak%C3%B3w-danych" id="toc-obsługa-braków-danych" class="nav-link" data-scroll-target="#obsługa-braków-danych"><span class="header-section-number">2.8</span> Obsługa braków danych</a></li>
+  </ul></li>
+  <li><a href="http://localhost:4592/#analiza-danych" id="toc-analiza-danych" class="nav-link" data-scroll-target="#analiza-danych"><span class="header-section-number">3</span> 3. Analiza danych</a>
+  <ul class="collapse">
+  <li><a href="http://localhost:4592/#liczba-nagr%C3%B3d-w-latach" id="toc-liczba-nagród-w-latach" class="nav-link" data-scroll-target="#liczba-nagród-w-latach"><span class="header-section-number">3.1</span> Liczba nagród w latach</a></li>
+  <li><a href="http://localhost:4592/#liczba-nagr%C3%B3d-wg-kategorii" id="toc-liczba-nagród-wg-kategorii" class="nav-link" data-scroll-target="#liczba-nagród-wg-kategorii"><span class="header-section-number">3.2</span> Liczba nagród wg kategorii</a></li>
+  <li><a href="http://localhost:4592/#zmiana-udzia%C5%82u-kobiet-na-przestrzeni-lat" id="toc-zmiana-udziału-kobiet-na-przestrzeni-lat" class="nav-link" data-scroll-target="#zmiana-udziału-kobiet-na-przestrzeni-lat"><span class="header-section-number">3.3</span> Zmiana udziału kobiet na przestrzeni lat</a></li>
+  <li><a href="http://localhost:4592/#top-10-kraj%C3%B3w-urodzenia-wsp%C3%B3%C5%82czesne-nazwy" id="toc-top-10-krajów-urodzenia-współczesne-nazwy" class="nav-link" data-scroll-target="#top-10-krajów-urodzenia-współczesne-nazwy"><span class="header-section-number">3.4</span> Top 10 krajów urodzenia (współczesne nazwy)</a></li>
+  <li><a href="http://localhost:4592/#rozk%C5%82ad-wieku" id="toc-rozkład-wieku" class="nav-link" data-scroll-target="#rozkład-wieku"><span class="header-section-number">3.5</span> Rozkład wieku</a></li>
+  <li><a href="http://localhost:4592/#rozk%C5%82ad-wieku-laureat%C3%B3w-mi%C4%99dzy-kategoriami" id="toc-rozkład-wieku-laureatów-między-kategoriami" class="nav-link" data-scroll-target="#rozkład-wieku-laureatów-między-kategoriami"><span class="header-section-number">3.6</span> Rozkład wieku laureatów między kategoriami</a></li>
+  <li><a href="http://localhost:4592/#struktura-p%C5%82ci" id="toc-struktura-płci" class="nav-link" data-scroll-target="#struktura-płci"><span class="header-section-number">3.7</span> Struktura płci</a></li>
+  <li><a href="http://localhost:4592/#nagrody-dzielone" id="toc-nagrody-dzielone" class="nav-link" data-scroll-target="#nagrody-dzielone"><span class="header-section-number">3.8</span> Nagrody dzielone</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Projekt 2: Analiza danych o laureatach Nagrody Nobla</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Ivan Plokhotniuk </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="http://localhost:4592/#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="http://localhost:4592/#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb1-3"><a href="http://localhost:4592/#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
+<span id="cb1-4"><a href="http://localhost:4592/#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-5"><a href="http://localhost:4592/#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="wczytanie-i-wstępna-eksploracja-danych" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 1. Wczytanie i wstępna eksploracja danych</h1>
+<section id="wczytanie-danych-bezpośrednio-z-url" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="wczytanie-danych-bezpośrednio-z-url"><span class="header-section-number">1.1</span> Wczytanie danych bezpośrednio z URL<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#wczytanie-danych-bezpo%C5%9Brednio-z-url" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="http://localhost:4592/#cb2-1" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2019/2019-05-14/nobel_winners.csv"</span></span>
+<span id="cb2-2"><a href="http://localhost:4592/#cb2-2" aria-hidden="true" tabindex="-1"></a>nobel <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(url, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="wyświetlenie-podstawowych-statystyk-opisowych" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="wyświetlenie-podstawowych-statystyk-opisowych"><span class="header-section-number">1.2</span> Wyświetlenie podstawowych statystyk opisowych<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#wy%C5%9Bwietlenie-podstawowych-statystyk-opisowych" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="http://localhost:4592/#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(nobel)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   prize_year     category            prize            motivation       
+ Min.   :1901   Length:969         Length:969         Length:969        
+ 1st Qu.:1947   Class :character   Class :character   Class :character  
+ Median :1976   Mode  :character   Mode  :character   Mode  :character  
+ Mean   :1970                                                           
+ 3rd Qu.:1999                                                           
+ Max.   :2016                                                           
+                                                                        
+ prize_share         laureate_id    laureate_type       full_name        
+ Length:969         Min.   :  1.0   Length:969         Length:969        
+ Class :character   1st Qu.:230.0   Class :character   Class :character  
+ Mode  :character   Median :462.0   Mode  :character   Mode  :character  
+                    Mean   :470.2                                        
+                    3rd Qu.:718.0                                        
+                    Max.   :937.0                                        
+                                                                         
+   birth_date          birth_city        birth_country         gender         
+ Min.   :1817-11-30   Length:969         Length:969         Length:969        
+ 1st Qu.:1891-06-02   Class :character   Class :character   Class :character  
+ Median :1916-09-14   Mode  :character   Mode  :character   Mode  :character  
+ Mean   :1911-02-02                                                           
+ 3rd Qu.:1935-07-13                                                           
+ Max.   :1997-07-12                                                           
+ NA's   :31                                                                   
+ organization_name  organization_city  organization_country
+ Length:969         Length:969         Length:969          
+ Class :character   Class :character   Class :character    
+ Mode  :character   Mode  :character   Mode  :character    
+                                                           
+                                                           
+                                                           
+                                                           
+   death_date          death_city        death_country     
+ Min.   :1903-11-01   Length:969         Length:969        
+ 1st Qu.:1954-07-14   Class :character   Class :character  
+ Median :1980-04-15   Mode  :character   Mode  :character  
+ Mean   :1975-03-04                                        
+ 3rd Qu.:1999-07-26                                        
+ Max.   :2017-02-08                                        
+ NA's   :352                                               </code></pre>
+</div>
+</div>
+</section>
+<section id="sprawdzenie-struktury-danych-glimpse-str" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sprawdzenie-struktury-danych-glimpse-str"><span class="header-section-number">1.3</span> Sprawdzenie struktury danych (glimpse(), str())<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#sprawdzenie-struktury-danych-glimpse-str" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="http://localhost:4592/#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(nobel)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 969
+Columns: 18
+$ prize_year           &lt;dbl&gt; 1901, 1901, 1901, 1901, 1901, 1901, 1902, 1902, 1…
+$ category             &lt;chr&gt; "Chemistry", "Literature", "Medicine", "Peace", "…
+$ prize                &lt;chr&gt; "The Nobel Prize in Chemistry 1901", "The Nobel P…
+$ motivation           &lt;chr&gt; "\"in recognition of the extraordinary services h…
+$ prize_share          &lt;chr&gt; "1/1", "1/1", "1/1", "1/2", "1/2", "1/1", "1/1", …
+$ laureate_id          &lt;dbl&gt; 160, 569, 293, 462, 463, 1, 161, 571, 294, 464, 4…
+$ laureate_type        &lt;chr&gt; "Individual", "Individual", "Individual", "Indivi…
+$ full_name            &lt;chr&gt; "Jacobus Henricus van 't Hoff", "Sully Prudhomme"…
+$ birth_date           &lt;date&gt; 1852-08-30, 1839-03-16, 1854-03-15, 1828-05-08, …
+$ birth_city           &lt;chr&gt; "Rotterdam", "Paris", "Hansdorf (Lawice)", "Genev…
+$ birth_country        &lt;chr&gt; "Netherlands", "France", "Prussia (Poland)", "Swi…
+$ gender               &lt;chr&gt; "Male", "Male", "Male", "Male", "Male", "Male", "…
+$ organization_name    &lt;chr&gt; "Berlin University", NA, "Marburg University", NA…
+$ organization_city    &lt;chr&gt; "Berlin", NA, "Marburg", NA, NA, "Munich", "Berli…
+$ organization_country &lt;chr&gt; "Germany", NA, "Germany", NA, NA, "Germany", "Ger…
+$ death_date           &lt;date&gt; 1911-03-01, 1907-09-07, 1917-03-31, 1910-10-30, …
+$ death_city           &lt;chr&gt; "Berlin", "Châtenay", "Marburg", "Heiden", "Paris…
+$ death_country        &lt;chr&gt; "Germany", "France", "Germany", "Switzerland", "F…</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="http://localhost:4592/#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(nobel)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>spc_tbl_ [969 × 18] (S3: spec_tbl_df/tbl_df/tbl/data.frame)
+ $ prize_year          : num [1:969] 1901 1901 1901 1901 1901 ...
+ $ category            : chr [1:969] "Chemistry" "Literature" "Medicine" "Peace" ...
+ $ prize               : chr [1:969] "The Nobel Prize in Chemistry 1901" "The Nobel Prize in Literature 1901" "The Nobel Prize in Physiology or Medicine 1901" "The Nobel Peace Prize 1901" ...
+ $ motivation          : chr [1:969] "\"in recognition of the extraordinary services he has rendered by the discovery of the laws of chemical dynamic"| __truncated__ "\"in special recognition of his poetic composition, which gives evidence of lofty idealism, artistic perfection"| __truncated__ "\"for his work on serum therapy, especially its application against diphtheria, by which he has opened a new ro"| __truncated__ NA ...
+ $ prize_share         : chr [1:969] "1/1" "1/1" "1/1" "1/2" ...
+ $ laureate_id         : num [1:969] 160 569 293 462 463 1 161 571 294 464 ...
+ $ laureate_type       : chr [1:969] "Individual" "Individual" "Individual" "Individual" ...
+ $ full_name           : chr [1:969] "Jacobus Henricus van 't Hoff" "Sully Prudhomme" "Emil Adolf von Behring" "Jean Henry Dunant" ...
+ $ birth_date          : Date[1:969], format: "1852-08-30" "1839-03-16" ...
+ $ birth_city          : chr [1:969] "Rotterdam" "Paris" "Hansdorf (Lawice)" "Geneva" ...
+ $ birth_country       : chr [1:969] "Netherlands" "France" "Prussia (Poland)" "Switzerland" ...
+ $ gender              : chr [1:969] "Male" "Male" "Male" "Male" ...
+ $ organization_name   : chr [1:969] "Berlin University" NA "Marburg University" NA ...
+ $ organization_city   : chr [1:969] "Berlin" NA "Marburg" NA ...
+ $ organization_country: chr [1:969] "Germany" NA "Germany" NA ...
+ $ death_date          : Date[1:969], format: "1911-03-01" "1907-09-07" ...
+ $ death_city          : chr [1:969] "Berlin" "Châtenay" "Marburg" "Heiden" ...
+ $ death_country       : chr [1:969] "Germany" "France" "Germany" "Switzerland" ...
+ - attr(*, "spec")=
+  .. cols(
+  ..   prize_year = col_double(),
+  ..   category = col_character(),
+  ..   prize = col_character(),
+  ..   motivation = col_character(),
+  ..   prize_share = col_character(),
+  ..   laureate_id = col_double(),
+  ..   laureate_type = col_character(),
+  ..   full_name = col_character(),
+  ..   birth_date = col_date(format = ""),
+  ..   birth_city = col_character(),
+  ..   birth_country = col_character(),
+  ..   gender = col_character(),
+  ..   organization_name = col_character(),
+  ..   organization_city = col_character(),
+  ..   organization_country = col_character(),
+  ..   death_date = col_date(format = ""),
+  ..   death_city = col_character(),
+  ..   death_country = col_character()
+  .. )
+ - attr(*, "problems")=&lt;externalptr&gt; </code></pre>
+</div>
+</div>
+</section>
+<section id="identyfikacja-brakujących-wartości" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="identyfikacja-brakujących-wartości"><span class="header-section-number">1.4</span> Identyfikacja brakujących wartości<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#identyfikacja-brakuj%C4%85cych-warto%C5%9Bci" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="http://localhost:4592/#cb9-1" aria-hidden="true" tabindex="-1"></a>nobel <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="http://localhost:4592/#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), <span class="sc">~</span><span class="fu">sum</span>(<span class="fu">is.na</span>(.)))) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="http://localhost:4592/#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"Zmienna"</span>, <span class="at">values_to =</span> <span class="st">"Liczba_NA"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="http://localhost:4592/#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Liczba_NA)) <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="http://localhost:4592/#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Braki danych (NA)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Braki danych (NA)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Zmienna</th>
+<th style="text-align: right;">Liczba_NA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">death_city</td>
+<td style="text-align: right;">370</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">death_country</td>
+<td style="text-align: right;">364</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">death_date</td>
+<td style="text-align: right;">352</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">organization_city</td>
+<td style="text-align: right;">253</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">organization_country</td>
+<td style="text-align: right;">253</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">organization_name</td>
+<td style="text-align: right;">247</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">motivation</td>
+<td style="text-align: right;">88</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">birth_date</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">birth_city</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">birth_country</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">gender</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prize_year</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">category</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prize</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">prize_share</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">laureate_id</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">laureate_type</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">full_name</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="pierwsze-i-ostatnie-rekordy" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="pierwsze-i-ostatnie-rekordy"><span class="header-section-number">1.5</span> Pierwsze i ostatnie rekordy<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#pierwsze-i-ostatnie-rekordy" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="http://localhost:4592/#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(nobel, <span class="dv">10</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 8%">
+<col style="width: 44%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 6%">
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 1%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 2%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">prize_year</th>
+<th style="text-align: left;">category</th>
+<th style="text-align: left;">prize</th>
+<th style="text-align: left;">motivation</th>
+<th style="text-align: left;">prize_share</th>
+<th style="text-align: right;">laureate_id</th>
+<th style="text-align: left;">laureate_type</th>
+<th style="text-align: left;">full_name</th>
+<th style="text-align: left;">birth_date</th>
+<th style="text-align: left;">birth_city</th>
+<th style="text-align: left;">birth_country</th>
+<th style="text-align: left;">gender</th>
+<th style="text-align: left;">organization_name</th>
+<th style="text-align: left;">organization_city</th>
+<th style="text-align: left;">organization_country</th>
+<th style="text-align: left;">death_date</th>
+<th style="text-align: left;">death_city</th>
+<th style="text-align: left;">death_country</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1901</td>
+<td style="text-align: left;">Chemistry</td>
+<td style="text-align: left;">The Nobel Prize in Chemistry 1901</td>
+<td style="text-align: left;">“in recognition of the extraordinary services he has rendered by the discovery of the laws of chemical dynamics and osmotic pressure in solutions”</td>
+<td style="text-align: left;">1/1</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Jacobus Henricus van ’t Hoff</td>
+<td style="text-align: left;">1852-08-30</td>
+<td style="text-align: left;">Rotterdam</td>
+<td style="text-align: left;">Netherlands</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Berlin University</td>
+<td style="text-align: left;">Berlin</td>
+<td style="text-align: left;">Germany</td>
+<td style="text-align: left;">1911-03-01</td>
+<td style="text-align: left;">Berlin</td>
+<td style="text-align: left;">Germany</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1901</td>
+<td style="text-align: left;">Literature</td>
+<td style="text-align: left;">The Nobel Prize in Literature 1901</td>
+<td style="text-align: left;">“in special recognition of his poetic composition, which gives evidence of lofty idealism, artistic perfection and a rare combination of the qualities of both heart and intellect”</td>
+<td style="text-align: left;">1/1</td>
+<td style="text-align: right;">569</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Sully Prudhomme</td>
+<td style="text-align: left;">1839-03-16</td>
+<td style="text-align: left;">Paris</td>
+<td style="text-align: left;">France</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">1907-09-07</td>
+<td style="text-align: left;">Châtenay</td>
+<td style="text-align: left;">France</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1901</td>
+<td style="text-align: left;">Medicine</td>
+<td style="text-align: left;">The Nobel Prize in Physiology or Medicine 1901</td>
+<td style="text-align: left;">“for his work on serum therapy, especially its application against diphtheria, by which he has opened a new road in the domain of medical science and thereby placed in the hands of the physician a victorious weapon against illness and deaths”</td>
+<td style="text-align: left;">1/1</td>
+<td style="text-align: right;">293</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Emil Adolf von Behring</td>
+<td style="text-align: left;">1854-03-15</td>
+<td style="text-align: left;">Hansdorf (Lawice)</td>
+<td style="text-align: left;">Prussia (Poland)</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Marburg University</td>
+<td style="text-align: left;">Marburg</td>
+<td style="text-align: left;">Germany</td>
+<td style="text-align: left;">1917-03-31</td>
+<td style="text-align: left;">Marburg</td>
+<td style="text-align: left;">Germany</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1901</td>
+<td style="text-align: left;">Peace</td>
+<td style="text-align: left;">The Nobel Peace Prize 1901</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">1/2</td>
+<td style="text-align: right;">462</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Jean Henry Dunant</td>
+<td style="text-align: left;">1828-05-08</td>
+<td style="text-align: left;">Geneva</td>
+<td style="text-align: left;">Switzerland</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">1910-10-30</td>
+<td style="text-align: left;">Heiden</td>
+<td style="text-align: left;">Switzerland</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1901</td>
+<td style="text-align: left;">Peace</td>
+<td style="text-align: left;">The Nobel Peace Prize 1901</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">1/2</td>
+<td style="text-align: right;">463</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Frédéric Passy</td>
+<td style="text-align: left;">1822-05-20</td>
+<td style="text-align: left;">Paris</td>
+<td style="text-align: left;">France</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">1912-06-12</td>
+<td style="text-align: left;">Paris</td>
+<td style="text-align: left;">France</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1901</td>
+<td style="text-align: left;">Physics</td>
+<td style="text-align: left;">The Nobel Prize in Physics 1901</td>
+<td style="text-align: left;">“in recognition of the extraordinary services he has rendered by the discovery of the remarkable rays subsequently named after him”</td>
+<td style="text-align: left;">1/1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Wilhelm Conrad Röntgen</td>
+<td style="text-align: left;">1845-03-27</td>
+<td style="text-align: left;">Lennep (Remscheid)</td>
+<td style="text-align: left;">Prussia (Germany)</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Munich University</td>
+<td style="text-align: left;">Munich</td>
+<td style="text-align: left;">Germany</td>
+<td style="text-align: left;">1923-02-10</td>
+<td style="text-align: left;">Munich</td>
+<td style="text-align: left;">Germany</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1902</td>
+<td style="text-align: left;">Chemistry</td>
+<td style="text-align: left;">The Nobel Prize in Chemistry 1902</td>
+<td style="text-align: left;">“in recognition of the extraordinary services he has rendered by his work on sugar and purine syntheses”</td>
+<td style="text-align: left;">1/1</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Hermann Emil Fischer</td>
+<td style="text-align: left;">1852-10-09</td>
+<td style="text-align: left;">Euskirchen</td>
+<td style="text-align: left;">Prussia (Germany)</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Berlin University</td>
+<td style="text-align: left;">Berlin</td>
+<td style="text-align: left;">Germany</td>
+<td style="text-align: left;">1919-07-15</td>
+<td style="text-align: left;">Berlin</td>
+<td style="text-align: left;">Germany</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1902</td>
+<td style="text-align: left;">Literature</td>
+<td style="text-align: left;">The Nobel Prize in Literature 1902</td>
+<td style="text-align: left;">“the greatest living master of the art of historical writing, with special reference to his monumental work, <i>A history of Rome</i>”</td>
+<td style="text-align: left;">1/1</td>
+<td style="text-align: right;">571</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Christian Matthias Theodor Mommsen</td>
+<td style="text-align: left;">1817-11-30</td>
+<td style="text-align: left;">Garding</td>
+<td style="text-align: left;">Schleswig (Germany)</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">1903-11-01</td>
+<td style="text-align: left;">Charlottenburg</td>
+<td style="text-align: left;">Germany</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1902</td>
+<td style="text-align: left;">Medicine</td>
+<td style="text-align: left;">The Nobel Prize in Physiology or Medicine 1902</td>
+<td style="text-align: left;">“for his work on malaria, by which he has shown how it enters the organism and thereby has laid the foundation for successful research on this disease and methods of combating it”</td>
+<td style="text-align: left;">1/1</td>
+<td style="text-align: right;">294</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Ronald Ross</td>
+<td style="text-align: left;">1857-05-13</td>
+<td style="text-align: left;">Almora</td>
+<td style="text-align: left;">India</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">University College</td>
+<td style="text-align: left;">Liverpool</td>
+<td style="text-align: left;">United Kingdom</td>
+<td style="text-align: left;">1932-09-16</td>
+<td style="text-align: left;">Putney Heath</td>
+<td style="text-align: left;">United Kingdom</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1902</td>
+<td style="text-align: left;">Peace</td>
+<td style="text-align: left;">The Nobel Peace Prize 1902</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">1/2</td>
+<td style="text-align: right;">464</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Élie Ducommun</td>
+<td style="text-align: left;">1833-02-19</td>
+<td style="text-align: left;">Geneva</td>
+<td style="text-align: left;">Switzerland</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">1906-12-07</td>
+<td style="text-align: left;">Bern</td>
+<td style="text-align: left;">Switzerland</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="http://localhost:4592/#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">tail</span>(nobel, <span class="dv">10</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 12%">
+<col style="width: 23%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 5%">
+<col style="width: 2%">
+<col style="width: 4%">
+<col style="width: 5%">
+<col style="width: 1%">
+<col style="width: 10%">
+<col style="width: 4%">
+<col style="width: 5%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 3%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">prize_year</th>
+<th style="text-align: left;">category</th>
+<th style="text-align: left;">prize</th>
+<th style="text-align: left;">motivation</th>
+<th style="text-align: left;">prize_share</th>
+<th style="text-align: right;">laureate_id</th>
+<th style="text-align: left;">laureate_type</th>
+<th style="text-align: left;">full_name</th>
+<th style="text-align: left;">birth_date</th>
+<th style="text-align: left;">birth_city</th>
+<th style="text-align: left;">birth_country</th>
+<th style="text-align: left;">gender</th>
+<th style="text-align: left;">organization_name</th>
+<th style="text-align: left;">organization_city</th>
+<th style="text-align: left;">organization_country</th>
+<th style="text-align: left;">death_date</th>
+<th style="text-align: left;">death_city</th>
+<th style="text-align: left;">death_country</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2016</td>
+<td style="text-align: left;">Chemistry</td>
+<td style="text-align: left;">The Nobel Prize in Chemistry 2016</td>
+<td style="text-align: left;">“for the design and synthesis of molecular machines”</td>
+<td style="text-align: left;">1/3</td>
+<td style="text-align: right;">932</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Sir J. Fraser Stoddart</td>
+<td style="text-align: left;">1942-05-24</td>
+<td style="text-align: left;">Edinburgh</td>
+<td style="text-align: left;">United Kingdom</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Northwestern University</td>
+<td style="text-align: left;">Evanston, IL</td>
+<td style="text-align: left;">United States of America</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2016</td>
+<td style="text-align: left;">Chemistry</td>
+<td style="text-align: left;">The Nobel Prize in Chemistry 2016</td>
+<td style="text-align: left;">“for the design and synthesis of molecular machines”</td>
+<td style="text-align: left;">1/3</td>
+<td style="text-align: right;">933</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Bernard L. Feringa</td>
+<td style="text-align: left;">1951-05-18</td>
+<td style="text-align: left;">Barger-Compascuum</td>
+<td style="text-align: left;">Netherlands</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">University of Groningen</td>
+<td style="text-align: left;">Groningen</td>
+<td style="text-align: left;">Netherlands</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2016</td>
+<td style="text-align: left;">Economics</td>
+<td style="text-align: left;">The Sveriges Riksbank Prize in Economic Sciences 2016</td>
+<td style="text-align: left;">“for their contributions to contract theory”</td>
+<td style="text-align: left;">1/2</td>
+<td style="text-align: right;">935</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Oliver Hart</td>
+<td style="text-align: left;">1948-10-09</td>
+<td style="text-align: left;">London</td>
+<td style="text-align: left;">United Kingdom</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Harvard University</td>
+<td style="text-align: left;">Cambridge, MA</td>
+<td style="text-align: left;">United States of America</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2016</td>
+<td style="text-align: left;">Economics</td>
+<td style="text-align: left;">The Sveriges Riksbank Prize in Economic Sciences 2016</td>
+<td style="text-align: left;">“for their contributions to contract theory”</td>
+<td style="text-align: left;">1/2</td>
+<td style="text-align: right;">936</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Bengt Holmström</td>
+<td style="text-align: left;">1949-04-18</td>
+<td style="text-align: left;">Helsinki</td>
+<td style="text-align: left;">Finland</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Massachusetts Institute of Technology (MIT)</td>
+<td style="text-align: left;">Cambridge, MA</td>
+<td style="text-align: left;">United States of America</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2016</td>
+<td style="text-align: left;">Literature</td>
+<td style="text-align: left;">The Nobel Prize in Literature 2016</td>
+<td style="text-align: left;">“for having created new poetic expressions within the great American song tradition”</td>
+<td style="text-align: left;">1/1</td>
+<td style="text-align: right;">937</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Bob Dylan</td>
+<td style="text-align: left;">1941-05-24</td>
+<td style="text-align: left;">Duluth, MN</td>
+<td style="text-align: left;">United States of America</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2016</td>
+<td style="text-align: left;">Medicine</td>
+<td style="text-align: left;">The Nobel Prize in Physiology or Medicine 2016</td>
+<td style="text-align: left;">“for his discoveries of mechanisms for autophagy”</td>
+<td style="text-align: left;">1/1</td>
+<td style="text-align: right;">927</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Yoshinori Ohsumi</td>
+<td style="text-align: left;">1945-02-09</td>
+<td style="text-align: left;">Fukuoka</td>
+<td style="text-align: left;">Japan</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Tokyo Institute of Technology</td>
+<td style="text-align: left;">Tokyo</td>
+<td style="text-align: left;">Japan</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2016</td>
+<td style="text-align: left;">Peace</td>
+<td style="text-align: left;">The Nobel Peace Prize 2016</td>
+<td style="text-align: left;">“for his resolute efforts to bring the country’s more than 50-year-long civil war to an end”</td>
+<td style="text-align: left;">1/1</td>
+<td style="text-align: right;">934</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">Juan Manuel Santos</td>
+<td style="text-align: left;">1951-08-10</td>
+<td style="text-align: left;">Bogotá</td>
+<td style="text-align: left;">Colombia</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2016</td>
+<td style="text-align: left;">Physics</td>
+<td style="text-align: left;">The Nobel Prize in Physics 2016</td>
+<td style="text-align: left;">“for theoretical discoveries of topological phase transitions and topological phases of matter”</td>
+<td style="text-align: left;">1/2</td>
+<td style="text-align: right;">928</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">David J. Thouless</td>
+<td style="text-align: left;">1934-09-21</td>
+<td style="text-align: left;">Bearsden</td>
+<td style="text-align: left;">United Kingdom</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">University of Washington</td>
+<td style="text-align: left;">Seattle, WA</td>
+<td style="text-align: left;">United States of America</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2016</td>
+<td style="text-align: left;">Physics</td>
+<td style="text-align: left;">The Nobel Prize in Physics 2016</td>
+<td style="text-align: left;">“for theoretical discoveries of topological phase transitions and topological phases of matter”</td>
+<td style="text-align: left;">1/4</td>
+<td style="text-align: right;">929</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">F. Duncan M. Haldane</td>
+<td style="text-align: left;">1951-09-14</td>
+<td style="text-align: left;">London</td>
+<td style="text-align: left;">United Kingdom</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Princeton University</td>
+<td style="text-align: left;">Princeton, NJ</td>
+<td style="text-align: left;">United States of America</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2016</td>
+<td style="text-align: left;">Physics</td>
+<td style="text-align: left;">The Nobel Prize in Physics 2016</td>
+<td style="text-align: left;">“for theoretical discoveries of topological phase transitions and topological phases of matter”</td>
+<td style="text-align: left;">1/4</td>
+<td style="text-align: right;">930</td>
+<td style="text-align: left;">Individual</td>
+<td style="text-align: left;">J. Michael Kosterlitz</td>
+<td style="text-align: left;">1943-06-22</td>
+<td style="text-align: left;">Aberdeen</td>
+<td style="text-align: left;">United Kingdom</td>
+<td style="text-align: left;">Male</td>
+<td style="text-align: left;">Brown University</td>
+<td style="text-align: left;">Providence, RI</td>
+<td style="text-align: left;">United States of America</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="przygotowanie-danych" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 2. Przygotowanie danych</h1>
+<section id="deduplikacja" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="deduplikacja"><span class="header-section-number">2.1</span> Deduplikacja<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#deduplikacja" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="http://localhost:4592/#cb12-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="ot">&lt;-</span> nobel <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="http://localhost:4592/#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(laureate_id, prize_year, category) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="http://localhost:4592/#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href="http://localhost:4592/#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="konwersje-typów" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="konwersje-typów"><span class="header-section-number">2.2</span> Konwersje typów<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#konwersje-typ%C3%B3w" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="http://localhost:4592/#cb13-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="ot">&lt;-</span> nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="http://localhost:4592/#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-3"><a href="http://localhost:4592/#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">prize_year =</span> <span class="fu">as.integer</span>(prize_year),</span>
+<span id="cb13-4"><a href="http://localhost:4592/#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">category =</span> <span class="fu">factor</span>(category),</span>
+<span id="cb13-5"><a href="http://localhost:4592/#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">laureate_type =</span> <span class="fu">factor</span>(laureate_type),</span>
+<span id="cb13-6"><a href="http://localhost:4592/#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">gender =</span> <span class="fu">factor</span>(gender),</span>
+<span id="cb13-7"><a href="http://localhost:4592/#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">birth_date =</span> <span class="fu">ymd</span>(birth_date),</span>
+<span id="cb13-8"><a href="http://localhost:4592/#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">death_date =</span> <span class="fu">ymd</span>(death_date)</span>
+<span id="cb13-9"><a href="http://localhost:4592/#cb13-9" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="obliczenie-wieku-laureata-w-momencie-otrzymania-nagrody" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="obliczenie-wieku-laureata-w-momencie-otrzymania-nagrody"><span class="header-section-number">2.3</span> Obliczenie wieku laureata w momencie otrzymania nagrody<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#obliczenie-wieku-laureata-w-momencie-otrzymania-nagrody" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="http://localhost:4592/#cb14-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="ot">&lt;-</span> nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="http://localhost:4592/#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb14-3"><a href="http://localhost:4592/#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">age_at_award =</span> <span class="fu">if_else</span>(</span>
+<span id="cb14-4"><a href="http://localhost:4592/#cb14-4" aria-hidden="true" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(birth_date),</span>
+<span id="cb14-5"><a href="http://localhost:4592/#cb14-5" aria-hidden="true" tabindex="-1"></a>      prize_year <span class="sc">-</span> <span class="fu">year</span>(birth_date),</span>
+<span id="cb14-6"><a href="http://localhost:4592/#cb14-6" aria-hidden="true" tabindex="-1"></a>      <span class="cn">NA_integer_</span></span>
+<span id="cb14-7"><a href="http://localhost:4592/#cb14-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb14-8"><a href="http://localhost:4592/#cb14-8" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="utworzenie-zmiennej-czy-laureat-żyje" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="utworzenie-zmiennej-czy-laureat-żyje"><span class="header-section-number">2.4</span> Utworzenie zmiennej czy laureat żyje<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#utworzenie-zmiennej-czy-laureat-%C5%BCyje" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="http://localhost:4592/#cb15-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="ot">&lt;-</span> nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a href="http://localhost:4592/#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb15-3"><a href="http://localhost:4592/#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">is_alive =</span> <span class="fu">case_when</span>(</span>
+<span id="cb15-4"><a href="http://localhost:4592/#cb15-4" aria-hidden="true" tabindex="-1"></a>      laureate_type <span class="sc">==</span> <span class="st">"Organization"</span> <span class="sc">~</span> <span class="cn">NA</span>,</span>
+<span id="cb15-5"><a href="http://localhost:4592/#cb15-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">is.na</span>(death_date) <span class="sc">~</span> <span class="cn">TRUE</span>,</span>
+<span id="cb15-6"><a href="http://localhost:4592/#cb15-6" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">FALSE</span></span>
+<span id="cb15-7"><a href="http://localhost:4592/#cb15-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb15-8"><a href="http://localhost:4592/#cb15-8" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="długość-życia-jeżeli-laureat-zmarł" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="długość-życia-jeżeli-laureat-zmarł"><span class="header-section-number">2.5</span> Długość życia (jeżeli laureat zmarł)<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#d%C5%82ugo%C5%9B%C4%87-%C5%BCycia-je%C5%BCeli-laureat-zmar%C5%82" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="http://localhost:4592/#cb16-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="ot">&lt;-</span> nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href="http://localhost:4592/#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb16-3"><a href="http://localhost:4592/#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">lifespan_years =</span> <span class="fu">case_when</span>(</span>
+<span id="cb16-4"><a href="http://localhost:4592/#cb16-4" aria-hidden="true" tabindex="-1"></a>      laureate_type <span class="sc">==</span> <span class="st">"Organization"</span> <span class="sc">~</span> <span class="cn">NA</span>,</span>
+<span id="cb16-5"><a href="http://localhost:4592/#cb16-5" aria-hidden="true" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(birth_date) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(death_date) <span class="sc">~</span></span>
+<span id="cb16-6"><a href="http://localhost:4592/#cb16-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">time_length</span>(<span class="fu">interval</span>(birth_date, death_date), <span class="st">"years"</span>),</span>
+<span id="cb16-7"><a href="http://localhost:4592/#cb16-7" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA</span></span>
+<span id="cb16-8"><a href="http://localhost:4592/#cb16-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-9"><a href="http://localhost:4592/#cb16-9" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="parsowanie-zmiennej-prize_share-na-wartość-numeryczną" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="parsowanie-zmiennej-prize_share-na-wartość-numeryczną"><span class="header-section-number">2.6</span> Parsowanie zmiennej prize_share na wartość numeryczną<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#parsowanie-zmiennej-prize_share-na-warto%C5%9B%C4%87-numeryczn%C4%85" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<p>Najprostsza wersja: jeśli w <code>prize_share</code> jest znak <code>/</code>, dzielę licznik przez mianownik.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="http://localhost:4592/#cb17-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="ot">&lt;-</span> nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="http://localhost:4592/#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb17-3"><a href="http://localhost:4592/#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">prize_share_num =</span> <span class="fu">if_else</span>(</span>
+<span id="cb17-4"><a href="http://localhost:4592/#cb17-4" aria-hidden="true" tabindex="-1"></a>      <span class="sc">!</span><span class="fu">is.na</span>(prize_share) <span class="sc">&amp;</span> <span class="fu">str_detect</span>(prize_share, <span class="st">"/"</span>),</span>
+<span id="cb17-5"><a href="http://localhost:4592/#cb17-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.numeric</span>(<span class="fu">str_split</span>(prize_share, <span class="st">"/"</span>, <span class="at">simplify =</span> <span class="cn">TRUE</span>)[, <span class="dv">1</span>]) <span class="sc">/</span></span>
+<span id="cb17-6"><a href="http://localhost:4592/#cb17-6" aria-hidden="true" tabindex="-1"></a>        <span class="fu">as.numeric</span>(<span class="fu">str_split</span>(prize_share, <span class="st">"/"</span>, <span class="at">simplify =</span> <span class="cn">TRUE</span>)[, <span class="dv">2</span>]),</span>
+<span id="cb17-7"><a href="http://localhost:4592/#cb17-7" aria-hidden="true" tabindex="-1"></a>      <span class="cn">NA</span></span>
+<span id="cb17-8"><a href="http://localhost:4592/#cb17-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb17-9"><a href="http://localhost:4592/#cb17-9" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="wyodrębnienie-współczesnych-nazw-krajów-z-nawiasów" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="wyodrębnienie-współczesnych-nazw-krajów-z-nawiasów"><span class="header-section-number">2.7</span> Wyodrębnienie współczesnych nazw krajów (z nawiasów)<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#wyodr%C4%99bnienie-wsp%C3%B3%C5%82czesnych-nazw-kraj%C3%B3w-z-nawias%C3%B3w" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<p>Jeżeli w nazwie kraju występuje nawias (np. <code>Germany (Federal Republic of Germany)</code>), to wyciągam tekst z nawiasu. Jeśli nawiasu nie ma, zostaje oryginalna nazwa.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="http://localhost:4592/#cb18-1" aria-hidden="true" tabindex="-1"></a>extract_modern <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb18-2"><a href="http://localhost:4592/#cb18-2" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">as.character</span>(x)</span>
+<span id="cb18-3"><a href="http://localhost:4592/#cb18-3" aria-hidden="true" tabindex="-1"></a>  inside <span class="ot">&lt;-</span> <span class="fu">str_extract</span>(x, <span class="st">"</span><span class="sc">\\</span><span class="st">(([^</span><span class="sc">\\</span><span class="st">)]+)</span><span class="sc">\\</span><span class="st">)"</span>)</span>
+<span id="cb18-4"><a href="http://localhost:4592/#cb18-4" aria-hidden="true" tabindex="-1"></a>  inside <span class="ot">&lt;-</span> <span class="fu">str_remove_all</span>(inside, <span class="st">"[</span><span class="sc">\\</span><span class="st">(</span><span class="sc">\\</span><span class="st">)]"</span>)</span>
+<span id="cb18-5"><a href="http://localhost:4592/#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">if_else</span>(<span class="sc">!</span><span class="fu">is.na</span>(inside), inside, x)</span>
+<span id="cb18-6"><a href="http://localhost:4592/#cb18-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-7"><a href="http://localhost:4592/#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="http://localhost:4592/#cb18-8" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="ot">&lt;-</span> nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb18-9"><a href="http://localhost:4592/#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-10"><a href="http://localhost:4592/#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">birth_country_modern =</span> <span class="fu">extract_modern</span>(birth_country),</span>
+<span id="cb18-11"><a href="http://localhost:4592/#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">death_country_modern =</span> <span class="fu">extract_modern</span>(death_country),</span>
+<span id="cb18-12"><a href="http://localhost:4592/#cb18-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">organization_country_modern =</span> <span class="fu">extract_modern</span>(organization_country)</span>
+<span id="cb18-13"><a href="http://localhost:4592/#cb18-13" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="obsługa-braków-danych" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="obsługa-braków-danych"><span class="header-section-number">2.8</span> Obsługa braków danych<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#obs%C5%82uga-brak%C3%B3w-danych" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<p>Braki danych są obsługiwane poprzez: - ustawianie <code>NA</code> w nowych zmiennych, - filtrowanie <code>!is.na()</code> przed analizami i wykresami.</p>
+</section>
+</section>
+<section id="analiza-danych" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 3. Analiza danych</h1>
+<section id="liczba-nagród-w-latach" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="liczba-nagród-w-latach"><span class="header-section-number">3.1</span> Liczba nagród w latach<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#liczba-nagr%C3%B3d-w-latach" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="http://localhost:4592/#cb19-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="http://localhost:4592/#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(prize_year) <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="http://localhost:4592/#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(prize_year, n)) <span class="sc">+</span></span>
+<span id="cb19-4"><a href="http://localhost:4592/#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb19-5"><a href="http://localhost:4592/#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb19-6"><a href="http://localhost:4592/#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Rok"</span>, <span class="at">y =</span> <span class="st">"Liczba nagród"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="liczba-nagród-wg-kategorii" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="liczba-nagród-wg-kategorii"><span class="header-section-number">3.2</span> Liczba nagród wg kategorii<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#liczba-nagr%C3%B3d-wg-kategorii" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="http://localhost:4592/#cb20-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="http://localhost:4592/#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(category) <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a href="http://localhost:4592/#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">reorder</span>(category, n))) <span class="sc">+</span></span>
+<span id="cb20-4"><a href="http://localhost:4592/#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb20-5"><a href="http://localhost:4592/#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb20-6"><a href="http://localhost:4592/#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span>  <span class="st">"Liczba nagród"</span>, <span class="at">y =</span> <span class="st">"Kategoria"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="zmiana-udziału-kobiet-na-przestrzeni-lat" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="zmiana-udziału-kobiet-na-przestrzeni-lat"><span class="header-section-number">3.3</span> Zmiana udziału kobiet na przestrzeni lat<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#zmiana-udzia%C5%82u-kobiet-na-przestrzeni-lat" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="http://localhost:4592/#cb21-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="http://localhost:4592/#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(gender)) <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a href="http://localhost:4592/#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(prize_year, gender) <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a href="http://localhost:4592/#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(prize_year) <span class="sc">|&gt;</span></span>
+<span id="cb21-5"><a href="http://localhost:4592/#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">udzial =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb21-6"><a href="http://localhost:4592/#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb21-7"><a href="http://localhost:4592/#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(gender <span class="sc">==</span> <span class="st">"Female"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb21-8"><a href="http://localhost:4592/#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(prize_year, udzial)) <span class="sc">+</span></span>
+<span id="cb21-9"><a href="http://localhost:4592/#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb21-10"><a href="http://localhost:4592/#cb21-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb21-11"><a href="http://localhost:4592/#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="fu">percent_format</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb21-12"><a href="http://localhost:4592/#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb21-13"><a href="http://localhost:4592/#cb21-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Zmiana udziału kobiet wśród laureatów na przestrzeni lat"</span>,</span>
+<span id="cb21-14"><a href="http://localhost:4592/#cb21-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Rok"</span>,</span>
+<span id="cb21-15"><a href="http://localhost:4592/#cb21-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Udział kobiet"</span></span>
+<span id="cb21-16"><a href="http://localhost:4592/#cb21-16" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="top-10-krajów-urodzenia-współczesne-nazwy" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="top-10-krajów-urodzenia-współczesne-nazwy"><span class="header-section-number">3.4</span> Top 10 krajów urodzenia (współczesne nazwy)<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#top-10-kraj%C3%B3w-urodzenia-wsp%C3%B3%C5%82czesne-nazwy" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="http://localhost:4592/#cb22-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="http://localhost:4592/#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(birth_country_modern)) <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a href="http://localhost:4592/#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(birth_country_modern, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href="http://localhost:4592/#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href="http://localhost:4592/#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="fu">reorder</span>(birth_country_modern, n), n)) <span class="sc">+</span></span>
+<span id="cb22-6"><a href="http://localhost:4592/#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb22-7"><a href="http://localhost:4592/#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb22-8"><a href="http://localhost:4592/#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb22-9"><a href="http://localhost:4592/#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Kraj urodzenia"</span>, <span class="at">y =</span> <span class="st">"Liczba laureatów"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="rozkład-wieku" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="rozkład-wieku"><span class="header-section-number">3.5</span> Rozkład wieku<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#rozk%C5%82ad-wieku" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="http://localhost:4592/#cb23-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="http://localhost:4592/#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(age_at_award)) <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="http://localhost:4592/#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(age_at_award)) <span class="sc">+</span></span>
+<span id="cb23-4"><a href="http://localhost:4592/#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">25</span>) <span class="sc">+</span></span>
+<span id="cb23-5"><a href="http://localhost:4592/#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb23-6"><a href="http://localhost:4592/#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Wiek"</span>, <span class="at">y =</span> <span class="st">"Liczba laureatów"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="rozkład-wieku-laureatów-między-kategoriami" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="rozkład-wieku-laureatów-między-kategoriami"><span class="header-section-number">3.6</span> Rozkład wieku laureatów między kategoriami<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#rozk%C5%82ad-wieku-laureat%C3%B3w-mi%C4%99dzy-kategoriami" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="http://localhost:4592/#cb24-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="http://localhost:4592/#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(age_at_award)) <span class="sc">|&gt;</span></span>
+<span id="cb24-3"><a href="http://localhost:4592/#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(category, age_at_award)) <span class="sc">+</span></span>
+<span id="cb24-4"><a href="http://localhost:4592/#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb24-5"><a href="http://localhost:4592/#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb24-6"><a href="http://localhost:4592/#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb24-7"><a href="http://localhost:4592/#cb24-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Kategoria"</span>, <span class="at">y =</span> <span class="st">"Wiek"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="struktura-płci" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="struktura-płci"><span class="header-section-number">3.7</span> Struktura płci<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#struktura-p%C5%82ci" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="http://localhost:4592/#cb25-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb25-2"><a href="http://localhost:4592/#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(gender)) <span class="sc">|&gt;</span></span>
+<span id="cb25-3"><a href="http://localhost:4592/#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(gender) <span class="sc">|&gt;</span></span>
+<span id="cb25-4"><a href="http://localhost:4592/#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(gender, n)) <span class="sc">+</span></span>
+<span id="cb25-5"><a href="http://localhost:4592/#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb25-6"><a href="http://localhost:4592/#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb25-7"><a href="http://localhost:4592/#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Płeć"</span>, <span class="at">y =</span> <span class="st">"Liczba laureatów"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="nagrody-dzielone" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="nagrody-dzielone"><span class="header-section-number">3.8</span> Nagrody dzielone<a class="anchorjs-link " aria-label="Anchor" data-anchorjs-icon="" href="http://localhost:4592/#nagrody-dzielone" style="font: 1em / 1 anchorjs-icons; margin-left: 0.1875em; padding-right: 0.1875em; padding-left: 0.1875em;"></a></h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="http://localhost:4592/#cb26-1" aria-hidden="true" tabindex="-1"></a>nobel_clean <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="http://localhost:4592/#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(prize_share_num)) <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a href="http://localhost:4592/#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">dzielona =</span> prize_share_num <span class="sc">&lt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb26-4"><a href="http://localhost:4592/#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(dzielona) <span class="sc">|&gt;</span></span>
+<span id="cb26-5"><a href="http://localhost:4592/#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(dzielona, n)) <span class="sc">+</span></span>
+<span id="cb26-6"><a href="http://localhost:4592/#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb26-7"><a href="http://localhost:4592/#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb26-8"><a href="http://localhost:4592/#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Nagroda dzielona?"</span>, <span class="at">y =</span> <span class="st">"Liczba"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+
+<script>
+  window.backupDefine = window.define;
+  window.define = undefined;
+</script>
+<script type="text/javascript" src="./Projekt 2_ Analiza danych o laureatach Nagrody Nobla_files/quarto-preview.js.Без названия"></script>
+<script>
+  window.define = window.backupDefine;
+  window.backupDefine = undefined;
+</script>
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    window.QuartoPreview.init({
+      origin: "",
+      search: "",
+      inputFile: "C:\Users\ivann\Documents\P_02_Plokhotniuk_Ivan.qmd",
+      isPresentation: false
+    });
+  })
+</script>
+<div><div dir="ltr" class="fui-FluentProvider fui-FluentProviderr0 ___jdtuxv0 f19n0e5 fxugw4r f1o700av fk6fouc fkhj508 figsok6 f1i3iumi"></div></div><i tabindex="0" role="none" data-tabster-dummy="" aria-hidden="true" style="position: fixed; height: 1px; width: 1px; opacity: 0.001; z-index: -1; content-visibility: hidden; top: 0px; left: 0px;"></i></body></html>

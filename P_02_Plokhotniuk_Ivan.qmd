@@ -1,0 +1,279 @@
+---
+title: "Projekt 2: Analiza danych o laureatach Nagrody Nobla"
+author: "Ivan Plokhotniuk"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: false
+    code-tools: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+library(tidyverse)
+library(lubridate)
+library(scales)
+library(knitr)
+library(kableExtra)
+```
+
+# 1. Wczytanie i wstępna eksploracja danych
+
+## Wczytanie danych bezpośrednio z URL
+
+```{r}
+url <- "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2019/2019-05-14/nobel_winners.csv"
+nobel <- read_csv(url, show_col_types = FALSE)
+```
+
+## Wyświetlenie podstawowych statystyk opisowych
+
+```{r}
+summary(nobel)
+```
+
+## Sprawdzenie struktury danych (glimpse(), str())
+
+```{r}
+glimpse(nobel)
+str(nobel)
+```
+
+## Identyfikacja brakujących wartości
+
+```{r}
+nobel |>
+  summarise(across(everything(), ~sum(is.na(.)))) |>
+  pivot_longer(everything(), names_to = "Zmienna", values_to = "Liczba_NA") |>
+  arrange(desc(Liczba_NA)) |>
+  kable(caption = "Braki danych (NA)")
+```
+
+## Pierwsze i ostatnie rekordy
+
+```{r}
+kable(head(nobel, 10))
+
+kable(tail(nobel, 10))
+```
+
+# 2. Przygotowanie danych
+
+## Deduplikacja
+
+```{r}
+nobel_clean <- nobel |>
+  group_by(laureate_id, prize_year, category) |>
+  slice(1) |>
+  ungroup()
+```
+
+## Konwersje typów
+
+```{r}
+nobel_clean <- nobel_clean |>
+  mutate(
+    prize_year = as.integer(prize_year),
+    category = factor(category),
+    laureate_type = factor(laureate_type),
+    gender = factor(gender),
+    birth_date = ymd(birth_date),
+    death_date = ymd(death_date)
+  )
+```
+
+## Obliczenie wieku laureata w momencie otrzymania nagrody
+
+```{r}
+nobel_clean <- nobel_clean |>
+  mutate(
+    age_at_award = if_else(
+      !is.na(birth_date),
+      prize_year - year(birth_date),
+      NA_integer_
+    )
+  )
+```
+
+## Utworzenie zmiennej czy laureat żyje
+
+```{r}
+nobel_clean <- nobel_clean |>
+  mutate(
+    is_alive = case_when(
+      laureate_type == "Organization" ~ NA,
+      is.na(death_date) ~ TRUE,
+      TRUE ~ FALSE
+    )
+  )
+```
+
+## Długość życia (jeżeli laureat zmarł)
+
+```{r}
+nobel_clean <- nobel_clean |>
+  mutate(
+    lifespan_years = case_when(
+      laureate_type == "Organization" ~ NA,
+      !is.na(birth_date) & !is.na(death_date) ~
+        time_length(interval(birth_date, death_date), "years"),
+      TRUE ~ NA
+    )
+  )
+```
+
+## Parsowanie zmiennej prize_share na wartość numeryczną
+
+Najprostsza wersja: jeśli w `prize_share` jest znak `/`, dzielę licznik przez mianownik.
+
+```{r}
+nobel_clean <- nobel_clean |>
+  mutate(
+    prize_share_num = if_else(
+      !is.na(prize_share) & str_detect(prize_share, "/"),
+      as.numeric(str_split(prize_share, "/", simplify = TRUE)[, 1]) /
+        as.numeric(str_split(prize_share, "/", simplify = TRUE)[, 2]),
+      NA
+    )
+  )
+```
+
+## Wyodrębnienie współczesnych nazw krajów (z nawiasów)
+
+Jeżeli w nazwie kraju występuje nawias (np. `Germany (Federal Republic of Germany)`), to wyciągam tekst z nawiasu.
+Jeśli nawiasu nie ma, zostaje oryginalna nazwa.
+
+```{r}
+extract_modern <- function(x) {
+  x <- as.character(x)
+  inside <- str_extract(x, "\\(([^\\)]+)\\)")
+  inside <- str_remove_all(inside, "[\\(\\)]")
+  if_else(!is.na(inside), inside, x)
+}
+
+nobel_clean <- nobel_clean |>
+  mutate(
+    birth_country_modern = extract_modern(birth_country),
+    death_country_modern = extract_modern(death_country),
+    organization_country_modern = extract_modern(organization_country)
+  )
+```
+
+## Obsługa braków danych
+
+Braki danych są obsługiwane poprzez:
+- ustawianie `NA` w nowych zmiennych,
+- filtrowanie `!is.na()` przed analizami i wykresami.
+
+# 3. Analiza danych
+
+## Liczba nagród w latach
+
+```{r}
+nobel_clean |>
+  count(prize_year) |>
+  ggplot(aes(prize_year, n)) +
+  geom_col() +
+  theme_minimal() +
+  labs(x = "Rok", y = "Liczba nagród")
+```
+
+## Liczba nagród wg kategorii
+
+```{r}
+nobel_clean |>
+  count(category) |>
+  ggplot(aes(n, reorder(category, n))) +
+  geom_col() +
+  theme_minimal() +
+  labs(x =  "Liczba nagród", y = "Kategoria")
+```
+
+## Zmiana udziału kobiet na przestrzeni lat
+
+```{r}
+nobel_clean |>
+  filter(!is.na(gender)) |>
+  count(prize_year, gender) |>
+  group_by(prize_year) |>
+  mutate(udzial = n / sum(n)) |>
+  ungroup() |>
+  filter(gender == "Female") |>
+  ggplot(aes(prize_year, udzial)) +
+  geom_line() +
+  theme_minimal() +
+  scale_y_continuous(labels = percent_format(accuracy = 1)) +
+  labs(
+    title = "Zmiana udziału kobiet wśród laureatów na przestrzeni lat",
+    x = "Rok",
+    y = "Udział kobiet"
+  )
+```
+
+## Top 10 krajów urodzenia (współczesne nazwy)
+
+```{r}
+nobel_clean |>
+  filter(!is.na(birth_country_modern)) |>
+  count(birth_country_modern, sort = TRUE) |>
+  slice_head(n = 10) |>
+  ggplot(aes(reorder(birth_country_modern, n), n)) +
+  geom_col() +
+  coord_flip() +
+  theme_minimal() +
+  labs(x = "Kraj urodzenia", y = "Liczba laureatów")
+```
+
+## Rozkład wieku
+
+```{r}
+nobel_clean |>
+  filter(!is.na(age_at_award)) |>
+  ggplot(aes(age_at_award)) +
+  geom_histogram(bins = 25) +
+  theme_minimal() +
+  labs(x = "Wiek", y = "Liczba laureatów")
+```
+
+## Rozkład wieku laureatów między kategoriami
+
+```{r}
+nobel_clean |>
+  filter(!is.na(age_at_award)) |>
+  ggplot(aes(category, age_at_award)) +
+  geom_boxplot() +
+  coord_flip() +
+  theme_minimal() +
+  labs(x = "Kategoria", y = "Wiek")
+```
+
+## Struktura płci
+
+```{r}
+nobel_clean |>
+  filter(!is.na(gender)) |>
+  count(gender) |>
+  ggplot(aes(gender, n)) +
+  geom_col() +
+  theme_minimal() +
+  labs(x = "Płeć", y = "Liczba laureatów")
+```
+
+## Nagrody dzielone
+
+```{r}
+nobel_clean |>
+  filter(!is.na(prize_share_num)) |>
+  mutate(dzielona = prize_share_num < 1) |>
+  count(dzielona) |>
+  ggplot(aes(dzielona, n)) +
+  geom_col() +
+  theme_minimal() +
+  labs(x = "Nagroda dzielona?", y = "Liczba")
+```
+
